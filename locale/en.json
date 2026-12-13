@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Game asset forge",
-    "description": "Slices sprite sheets into numbered frame PNGs with a manifest and a contact-sheet preview, and audits a PNG asset folder for mismatched sizes, missing alpha, oversize files and awkward names. PNG only, non-interlaced 8-bit; no runtime dependencies.",
+    "description": "Turns one sprite sheet into engine-ready frames. Grid-slices a PNG into numbered frame files plus a manifest and a contact-sheet preview — a misaligned grid is visible immediately instead of showing up as a smeared sprite later. Also audits an asset folder for mismatched sizes, missing alpha, oversize files and awkward names. Reads PNG only (non-interlaced 8-bit); no runtime dependencies.",
     "detail": "docs/DETAIL.md"
   }
 }

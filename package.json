@@ -1,7 +1,7 @@
 {
   "name": "dsh-game-asset-forge",
   "version": "0.1.0",
-  "description": "Game asset tooling for DeepSeek Harness: slice sprite sheets into frames with a manifest and contact-sheet preview, and audit a PNG asset folder for size mismatches, missing alpha, oversize files and awkward names. · 游戏素材工坊：精灵图切帧 + 素材体检，零运行时依赖。",
+  "description": "Turn one sprite sheet into engine-ready frames: grid-slices a PNG into numbered frames with a manifest and a contact-sheet preview, so a misaligned grid is obvious at a glance instead of showing up as a smeared sprite in your engine. Also audits an asset folder for mismatched sizes, missing alpha, oversize files and awkward names. Zero runtime dependencies. · 游戏素材工坊：一张精灵图切成引擎能用的单帧，附拼版预览（切歪一眼可见）；顺带体检素材目录。",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
