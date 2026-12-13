@@ -1,0 +1,7 @@
+fix: 工具从未注册出去（0.1.0 的致命缺陷）
+
+apply() 里把注册包在 ctx.inject(["tools"], cb) 里，那个回调在本环境从不触发。
+结果是插件 fiber active、list_plugins 看着正常，但一个工具都没注册到 agent 的工具目录。
+
+改成直接用 ctx.tools.register，写法对齐 dsh-skill-cockpit（它就是这么写的）。
+验证脚本同步改成真实 ctx 形状：effect 和 tools 都在顶层，不再经过 inject。

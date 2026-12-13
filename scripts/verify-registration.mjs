@@ -52,27 +52,20 @@ const bad = (msg) => {
 };
 
 // ---- 最小 cordis 替身 ----------------------------------------------------
+// 真实插件的 ctx 上直接就有 effect 和 tools（参考 dsh-skill-cockpit 的写法），
+// 不需要 ctx.inject 包一层。
 const registered = [];
 const effects = [];
 
-const sctx = {
+const ctx = {
   tools: {
     register(def) {
       registered.push(def);
       return () => {}; // dispose
     },
   },
-  effect(fn) {
-    effects.push(fn);
-  },
-};
-
-let injectArgs = null;
-const ctx = {
-  inject(names, cb) {
-    injectArgs = names;
-    cb(sctx);
-    return () => {};
+  effect(fn, label) {
+    effects.push({ fn, label });
   },
 };
 
@@ -85,14 +78,12 @@ if (typeof mod.apply !== "function") {
 mod.apply(ctx, {});
 
 console.log("== 注册阶段 ==");
-injectArgs && injectArgs.includes("tools")
-  ? ok(`ctx.inject 声明了 tools（${injectArgs.join(", ")}）`)
-  : bad(`ctx.inject 参数不对：${JSON.stringify(injectArgs)}`);
-
-effects.length === 1 ? ok("注册被包在 ctx.effect 里（可清理）") : bad(`effect 数量应为 1，实际 ${effects.length}`);
+effects.length === 1
+  ? ok(`注册被包在 ctx.effect 里${effects[0].label ? `（${effects[0].label}）` : ""}`)
+  : bad(`effect 数量应为 1，实际 ${effects.length}`);
 
 // effect 的回调负责真正 register，并返回清理函数
-const cleanup = effects[0]();
+const cleanup = effects[0].fn();
 typeof cleanup === "function" ? ok("effect 返回了清理函数") : bad("effect 没返回清理函数");
 
 console.log(`  已注册工具数：${registered.length}`);
