@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Game asset forge",
+    "description": "Slices sprite sheets into numbered frame PNGs with a manifest and a contact-sheet preview, and audits a PNG asset folder for mismatched sizes, missing alpha, oversize files and awkward names. PNG only, non-interlaced 8-bit; no runtime dependencies.",
+    "detail": "docs/DETAIL.md"
+  }
+}

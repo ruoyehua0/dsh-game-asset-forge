@@ -1,0 +1,6 @@
+# 游戏素材工坊：精灵图切帧 + 素材体检。
+# 只插入一个 Host 插件条目，不覆盖任何已有行。
+- insert:
+    - id: game-asset-forge
+      name: 'dsh-game-asset-forge'
+      config: {}

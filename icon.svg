@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Game asset forge">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3f6f4"/>
+      <stop offset="1" stop-color="#cfd8d2"/>
+    </linearGradient>
+    <linearGradient id="blade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#63e0a8"/>
+      <stop offset="1" stop-color="#2b9c6d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 深色底，跟 DSH 深色界面一致 -->
+  <rect width="64" height="64" rx="14" fill="#161b22"/>
+
+  <!-- 四张牌构成的精灵图 -->
+  <g>
+    <rect x="9" y="9" width="20" height="20" rx="4" fill="url(#tile)"/>
+    <rect x="33" y="9" width="20" height="20" rx="4" fill="url(#tile)" opacity="0.55"/>
+    <rect x="9" y="33" width="20" height="20" rx="4" fill="url(#tile)" opacity="0.55"/>
+    <rect x="33" y="33" width="20" height="20" rx="4" fill="url(#tile)"/>
+  </g>
+
+  <!-- 切分线 -->
+  <path d="M31 6 V58" stroke="#0e1116" stroke-width="3" opacity="0.9"/>
+  <path d="M6 31 H58" stroke="#0e1116" stroke-width="3" opacity="0.9"/>
+
+  <!-- 刀刃：切素材 -->
+  <path d="M31 4 L38 10 L31 16 Z" fill="url(#blade)"/>
+  <path d="M31 48 L38 54 L31 60 Z" fill="url(#blade)"/>
+</svg>
