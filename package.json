@@ -44,8 +44,9 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/dafeiyu/dsh-game-asset-forge.git"
+    "url": "git+https://github.com/ruoyehua0/dsh-game-asset-forge.git"
   },
+  "author": "ruoyehua0",
   "engines": {
     "node": ">=20"
   },
